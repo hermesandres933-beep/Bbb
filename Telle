@@ -1,0 +1,68 @@
+-- LocalScript en StarterGui
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Crear ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Crear Frame (menú lateral)
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 200, 0, 300)
+frame.Position = UDim2.new(1, -210, 0.5, -150)
+frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+-- Título
+local titulo = Instance.new("TextLabel")
+titulo.Size = UDim2.new(1, 0, 0, 30)
+titulo.Text = "Menú Especial"
+titulo.TextColor3 = Color3.new(1,1,1)
+titulo.BackgroundColor3 = Color3.fromRGB(60,60,60)
+titulo.Parent = frame
+
+-- Botón Anti Hit100
+local antiHitBtn = Instance.new("TextButton")
+antiHitBtn.Size = UDim2.new(1, -10, 0, 40)
+antiHitBtn.Position = UDim2.new(0, 5, 0, 40)
+antiHitBtn.Text = "Anti Hit100"
+antiHitBtn.Parent = frame
+
+antiHitBtn.MouseButton1Click:Connect(function()
+    local humanoid = player.Character:FindFirstChild("Humanoid")
+    if humanoid then
+        humanoid.Health = humanoid.MaxHealth
+        humanoid:GetPropertyChangedSignal("Health"):Connect(function()
+            humanoid.Health = humanoid.MaxHealth
+        end)
+    end
+end)
+
+-- Botón Infinito Salto
+local saltoBtn = Instance.new("TextButton")
+saltoBtn.Size = UDim2.new(1, -10, 0, 40)
+saltoBtn.Position = UDim2.new(0, 5, 0, 90)
+saltoBtn.Text = "Infinito Salto"
+saltoBtn.Parent = frame
+
+saltoBtn.MouseButton1Click:Connect(function()
+    local userInputService = game:GetService("UserInputService")
+    userInputService.JumpRequest:Connect(function()
+        local humanoid = player.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end)
+end)
+
+-- Contador de segundos en las bases
+local contadorLabel = Instance.new("TextLabel")
+contadorLabel.Size = UDim2.new(1, -10, 0, 40)
+contadorLabel.Position = UDim2.new(0, 5, 0, 140)
+contadorLabel.TextColor3 = Color3.new(1,1,1)
+contadorLabel.Text = "Segundos en base: 60"
+contadorLabel.Parent = frame
